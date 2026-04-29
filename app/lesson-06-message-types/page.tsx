@@ -33,10 +33,7 @@ export default function Page() {
 
   // Keep the right panel in sync with the live UIMessage[] on the left.
   useEffect(() => {
-    if (messages.length === 0) {
-      setModelMessages([])
-      return
-    }
+    if (messages.length === 0) return
     const ctrl = new AbortController()
     fetch("/api/lesson-06-message-types/convert", {
       method: "POST",
